@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Disk Scheduling Simulator</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Disk Scheduling Simulator</h1>
+    <p>
+       how operating systems decide which disk request to serve next 
+    </p>
+    <a href="#input-section" class="scroll-btn">Start Exploring ↓</a>
+  </section>
+
+  <!-- INPUT SECTION -->
+  <section id="input-section" class="card">
+    <h2>Simulation Setup</h2>
+
+    <div class="input-grid">
+
+      <div class="input-box">
+        <label>Disk Size</label>
+        <input type="number" id="diskSize" value="200" />
+      </div>
+
+      <div class="input-box">
+        <label>Initial Head Position</label>
+        <input type="number" id="headPos" value="53" />
+      </div>
+
+      <div class="input-box full">
+        <label>Request Queue</label>
+        <input
+          type="text"
+          id="requestQueue"
+          value="98,183,37,122,14,124,65,67"
+        />
+      </div>
+
+      <div class="input-box">
+        <label>Direction</label>
+        <select id="direction">
+          <option value="right">Right →</option>
+          <option value="left">← Left</option>
+        </select>
+      </div>
+
+      <div class="input-box full">
+        <label>Algorithm</label>
+        <select id="algorithmSelect">
+          <option value="FCFS">FCFS</option>
+          <option value="SSTF">SSTF</option>
+          <option value="SCAN">SCAN</option>
+          <option value="CSCAN">C-SCAN</option>
+          <option value="LOOK">LOOK</option>
+          <option value="CLOOK">C-LOOK</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="btn-group">
+      <button class="primary-btn" id="runBtn">Run Algorithm</button>
+      <button class="secondary-btn" id="compareBtn">Compare All</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="card">
+    <h2>Results & Comparison</h2>
+    <p class="hint">
+      Seeks sequence and total head movement based on inputs
+    </p>
+
+    <div class="results-box" id="output">
+      <p> Run an algorithm to see results</p>
+    </div>
+  </section>
+
+  <!-- VISUAL SUMMARY (OPTIONAL VISUAL SPACE) -->
+  <section class="card">
+    <h2>How the Disk Head Moves</h2>
+    <p class="hint">
+    movement pattern and efficiency.
+    </p>
+
+    <div class="visual-placeholder">
+      <p>
+        Movement is calculated based on distance between consecutive
+        requests, following the selected scheduling strategy.
+      </p>
+    </div>
+  </section>
+
+  <!-- ALGORITHM EXPLANATIONS -->
+  <section class="card">
+    <h2>Algorithms Explained</h2>
+
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <h3>FCFS</h3>
+        <p class="tag">Easy but Inefficient</p>
+        <p>
+          Requests are served in the exact order they arrive.
+          This can cause unnecessary long movements.
+        </p>
+      </div>
+
+      <div class="algo-card">
+        <h3>SSTF</h3>
+        <p class="tag">Optimized Locally</p>
+        <p>
+          The closest request is served next, reducing immediate movement
+          but risking starvation.
+        </p>
+      </div>
+
+      <div class="algo-card">
+        <h3>SCAN</h3>
+        <p class="tag">Elevator Method</p>
+        <p>
+          The disk head moves in one direction servicing requests,
+          then reverses direction.
+        </p>
+      </div>
+
+      <div class="algo-card">
+        <h3>LOOK</h3>
+        <p class="tag">Smarter SCAN</p>
+        <p>
+          Similar to SCAN, but avoids unnecessary travel to disk ends.
+        </p>
+      </div>
+
+      <div class="algo-card">
+        <h3>C-SCAN</h3>
+        <p class="tag">Fair Distribution</p>
+        <p>
+          Services requests in one direction only, providing uniform wait time.
+        </p>
+      </div>
+
+      <div class="algo-card">
+        <h3>C-LOOK</h3>
+        <p class="tag">Most Balanced</p>
+        <p>
+          Combines efficiency and fairness by jumping only between requests.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>

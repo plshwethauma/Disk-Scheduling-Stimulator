@@ -1,0 +1,209 @@
+:root {
+  --bg: #ECEDB0;
+  --accent: #D6D85D;
+  --soft: #EAD8A4;
+  --highlight: #F68537;
+  --dark: #3a3a3a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, var(--soft), var(--accent));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  animation: fadeIn 1.2s ease;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 1rem 0;
+}
+
+.scroll-btn {
+  margin-top: 1.5rem;
+  text-decoration: none;
+  color: white;
+  background: var(--highlight);
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* CARD */
+.card {
+  background: white;
+  margin: 3rem auto;
+  padding: 2rem;
+  width: 90%;
+  max-width: 1100px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  animation: slideUp 0.8s ease;
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* INPUT */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.input-box.full {
+  grid-column: span 2;
+}
+
+.input-box label {
+  font-size: 0.85rem;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--soft);
+  margin-top: 0.3rem;
+}
+
+/* BUTTONS */
+.btn-group {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 0.7rem 1.5rem;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--highlight);
+  color: white;
+}
+
+.secondary-btn {
+  background: var(--accent);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: scale(1.05);
+}
+
+/* DISK VISUAL */
+.disk-track {
+  margin-top: 2rem;
+  height: 80px;
+  border-radius: 50px;
+  background: linear-gradient(to right, #ddd, #bbb);
+  position: relative;
+  overflow: hidden;
+}
+
+.head {
+  width: 25px;
+  height: 25px;
+  background: var(--highlight);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  transform: translateY(-50%);
+  animation: pulse 1.5s infinite;
+}
+
+/* ALGORITHM CARDS */
+.algo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.algo-card {
+  background: var(--soft);
+  padding: 1.5rem;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.algo-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.algo-card .tag {
+  color: var(--highlight);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* RESULTS */
+.results-box {
+  background: var(--soft);
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.2); }
+  100% { transform: translateY(-50%) scale(1); }
+}
